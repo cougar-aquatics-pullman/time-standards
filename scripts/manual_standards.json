@@ -1,62 +1,77 @@
 [
   {
     "title": "Toyota US Open Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Speedo Winter Junior Championship",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Washington Open",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Speedo Senior Sectionals",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "NW Age Group Regionals",
-    "pdf": "pdfs/2027-age-group-regionals.pdf"
+    "pdf": "pdfs/2027-age-group-regionals.pdf",
+    "override": 0
   },
   {
     "title": "Western Zone SCY Senior Championship",
-    "pdf": "pdfs/2027-western-zone-senior.pdf"
+    "pdf": "pdfs/2027-western-zone-senior.pdf",
+    "override": 0
   },
   {
     "title": "Toyota National Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "TYR Futures Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Speedo Junior Nationals Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Western Zone Age Group Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Speedo Winter Junior Championships",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "US Olympic Team Trials",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Junior Champs",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Short Course Champs",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   },
   {
     "title": "Long Course Champs",
-    "pdf": ""
+    "pdf": "",
+    "override": 0
   }
 ]
