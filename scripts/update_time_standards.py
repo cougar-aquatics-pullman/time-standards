@@ -1,6 +1,7 @@
 from pathlib import Path
 from urllib.parse import urljoin
 import html
+import json
 
 import requests
 from bs4 import BeautifulSoup
@@ -12,6 +13,7 @@ SOURCE_URL = (
 )
 
 OUTPUT_FILE = Path("index.html")
+MANUAL_FILE = Path("scripts/manual_standards.json")
 
 
 # ---------------------------------------------------------
@@ -100,6 +102,61 @@ def parse_table(table, link_cell=0):
 
     return items
 
+def sync_manual_standards(items):
+
+    existing = []
+
+    if MANUAL_FILE.exists():
+        existing = json.loads(
+            MANUAL_FILE.read_text(encoding="utf-8")
+        )
+
+    saved = {
+        entry["title"]: entry.get("pdf", "")
+        for entry in existing
+    }
+
+    updated = {}
+
+    for item in items:
+
+        title = item["title"]
+
+        pdf = saved.get(title, "")
+
+        updated[title] = pdf
+
+        # Official IES links always take priority.
+        if not item["url"] and pdf.strip():
+            item["url"] = pdf.strip()
+
+    # Preserve older entries and manually supplied PDFs.
+    for title, pdf in saved.items():
+        if title not in updated:
+            updated[title] = pdf
+
+    entries = [
+        {"title": title, "pdf": pdf}
+        for title, pdf in updated.items()
+    ]
+
+    MANUAL_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    content = json.dumps(
+        entries,
+        indent=2,
+        ensure_ascii=False
+    ) + "\n"
+
+    MANUAL_FILE.write_text(
+        content,
+        encoding="utf-8"
+    )
+
+    print(f"Manual standards entries: {len(entries)}")
 
 def make_card(title, date="", location="", url=None):
     meta = " · ".join(
@@ -286,6 +343,15 @@ def main():
     # -----------------------------------------------------
     # BUILD CARDS
     # -----------------------------------------------------
+
+    if not regional_items or not ies_items:
+        raise RuntimeError(
+            "IES championship tables could not be parsed."
+        )
+
+    sync_manual_standards(
+        regional_items + ies_items
+    )
 
     regional_cards = "\n".join(
         make_card(
