@@ -102,6 +102,7 @@ def parse_table(table, link_cell=0):
 
     return items
 
+
 def sync_manual_standards(items):
 
     existing = []
@@ -112,7 +113,10 @@ def sync_manual_standards(items):
         )
 
     saved = {
-        entry["title"]: entry.get("pdf", "")
+        entry["title"]: {
+            "pdf": entry.get("pdf", ""),
+            "override": entry.get("override", 0)
+        }
         for entry in existing
     }
 
@@ -122,22 +126,38 @@ def sync_manual_standards(items):
 
         title = item["title"]
 
-        pdf = saved.get(title, "")
+        entry = saved.get(
+            title,
+            {"pdf": "", "override": 0}
+        )
 
-        updated[title] = pdf
+        pdf = entry["pdf"]
+        override = entry["override"]
 
-        # Official IES links always take priority.
-        if not item["url"] and pdf.strip():
+        updated[title] = {
+            "pdf": pdf,
+            "override": override
+        }
+
+        # Manual PDF takes priority when override is 1.
+        # Otherwise, official IES links take priority.
+        if pdf.strip() and (
+            override == 1 or not item["url"]
+        ):
             item["url"] = pdf.strip()
 
-    # Preserve older entries and manually supplied PDFs.
-    for title, pdf in saved.items():
+    # Preserve older entries and manual settings.
+    for title, entry in saved.items():
         if title not in updated:
-            updated[title] = pdf
+            updated[title] = entry
 
     entries = [
-        {"title": title, "pdf": pdf}
-        for title, pdf in updated.items()
+        {
+            "title": title,
+            "pdf": entry["pdf"],
+            "override": entry["override"]
+        }
+        for title, entry in updated.items()
     ]
 
     MANUAL_FILE.parent.mkdir(
